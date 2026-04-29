@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.19)
 project(VTKDicomViewer LANGUAGES CXX)
 
+option(COPY_VTK_DLLS "Copy VTK DLLs next to executable" OFF)
+
 set(Qt6_DIR "C:/Qt/6.11.0/msvc2022_64/lib/cmake/Qt6")
 set(VTK_DIR "C:/Wrk/Libs/VTK-install/lib/cmake/vtk-9.5")
 
@@ -61,3 +63,52 @@ vtk_module_autoinit(
     TARGETS VTKDicomViewer
     MODULES ${VTK_LIBRARIES}
 )
+
+
+# =========================================================
+# DEPLOY AUTOMATIQUE (Qt + VTK) - Windows / Visual Studio
+# =========================================================
+
+if (WIN32)
+
+    # --- find windeployqt ---
+    find_program(WINDEPLOYQT_EXECUTABLE windeployqt
+        HINTS "C:/Qt/6.11.0/msvc2022_64/bin"
+    )
+
+    if (WINDEPLOYQT_EXECUTABLE)
+
+        # mode Debug / Release automatique
+        add_custom_command(TARGET VTKDicomViewer POST_BUILD
+            COMMAND ${WINDEPLOYQT_EXECUTABLE}
+                $<$<CONFIG:Debug>:--debug>
+                $<$<CONFIG:Release>:--release>
+                --compiler-runtime
+                $<TARGET_FILE:VTKDicomViewer>
+
+            COMMENT "Running windeployqt..."
+        )
+
+    endif()
+
+    # =====================================================
+    # VTK DLL COPY (PROPRE VERSION)
+    # =====================================================
+
+    if (COPY_VTK_DLLS)
+
+        file(GLOB VTK_DLLS
+            "C:/Wrk/Libs/VTK-install/bin/*.dll"
+        )
+
+        add_custom_command(TARGET VTKDicomViewer POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                ${VTK_DLLS}
+                $<TARGET_FILE_DIR:VTKDicomViewer>
+
+            COMMENT "Copying VTK DLLs..."
+        )
+
+    endif()
+
+endif()
