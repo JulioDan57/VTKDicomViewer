@@ -82,10 +82,16 @@ subgraph VTK [Visualization Layer]
     J[Window Level Control]
 end
 
+%% --- UTILS ---
+subgraph UTILS [Utilities]
+    K[BuildInfo - Version & Build]
+end
+
 %% --- RELATIONS ---
 A --> B
 B --> C
 B --> D
+B --> K
 
 D --> E
 D --> F
@@ -123,6 +129,10 @@ VTKDicomViewer/
 │
 ├── ui/                     # Qt Designer UI
 │   └── mainwindow.ui
+│
+├── utils/ # Utility helpers (build info, versioning)
+│ ├── BuildInfo.cpp
+│ └── BuildInfo.h
 │
 ├── main.cpp               # Application entry point
 └── CMakeLists.txt         # Build configuration

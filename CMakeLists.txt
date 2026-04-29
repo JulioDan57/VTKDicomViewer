@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.19)
-project(VTKDicomViewer LANGUAGES CXX)
+project(VTKDicomViewer VERSION 0.1.0 LANGUAGES CXX)
 
 option(COPY_VTK_DLLS "Copy VTK DLLs next to executable" OFF)
 
@@ -41,6 +41,14 @@ qt_add_executable(VTKDicomViewer
     vtk/callbacks/WindowLevelCallback.h
 
     ui/mainwindow.ui
+
+    utils/BuildInfo.h
+    utils/BuildInfo.cpp
+)
+
+target_compile_definitions(VTKDicomViewer PRIVATE
+    APP_VERSION="${PROJECT_VERSION}"
+    BUILD_TYPE="$<CONFIG>"
 )
 
 target_include_directories(VTKDicomViewer PRIVATE
@@ -50,6 +58,7 @@ target_include_directories(VTKDicomViewer PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/core
     ${CMAKE_CURRENT_SOURCE_DIR}/vtk/interactor
     ${CMAKE_CURRENT_SOURCE_DIR}/vtk/callbacks
+    ${CMAKE_CURRENT_SOURCE_DIR}/utils
 )
 
 target_link_libraries(VTKDicomViewer

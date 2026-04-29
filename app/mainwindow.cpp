@@ -6,6 +6,7 @@
 #include <QSlider>
 #include <QTimer>
 #include <QFileDialog>
+#include <QMessageBox>
 
 #include <vtkImageData.h>
 #include <vtkIdList.h>
@@ -17,6 +18,7 @@
 #include <vtkPointPicker.h>
 
 #include "vtk/callbacks/WindowLevelCallback.h"
+#include "utils/BuildInfo.h"
 
 MainWindow::MainWindow(QWidget* parent)
     : QMainWindow(parent)
@@ -26,6 +28,9 @@ MainWindow::MainWindow(QWidget* parent)
 
     connect(ui->action_OpenDICOM_Folder, &QAction::triggered,
         this, &MainWindow::openDicomFolder);
+
+    connect(ui->actionAbout, &QAction::triggered,
+        this, &MainWindow::showAbout);
 
     // ----------------------------
     // Layout
@@ -231,6 +236,21 @@ void MainWindow::openDicomFolder()
         .arg(window, 0, 'f', 1)
         .arg(level, 0, 'f', 1)
     );
+}
+
+void MainWindow::showAbout()
+{
+    QString text =
+        "<h2>VTK DICOM Viewer</h2>"
+        "<p><b>Version:</b> " + QString(APP_VERSION) + "</p>"
+        "<p>Build type:</b> " + formatBuildType(BUILD_TYPE) + "</p>"
+        "<p><b>Qt:</b> 6.x</p>"
+        "<p><b>VTK:</b> 9.x</p>"
+        "<hr>"
+        "<p>Medical imaging viewer for DICOM series</p>"
+        "<p>© 2026 Julio Daniel Gil Cano</p>";
+
+    QMessageBox::about(this, "About", text);
 }
 
 MainWindow::~MainWindow()

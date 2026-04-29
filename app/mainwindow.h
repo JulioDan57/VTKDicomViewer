@@ -50,6 +50,7 @@ private:
 
 private slots:
     void openDicomFolder();
+    void showAbout();
 };
 #endif // MAINWINDOW_H
 
