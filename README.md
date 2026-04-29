@@ -189,10 +189,11 @@ cmake --build . --config Release
 
 ## 🧠 Design Philosophy
 
-The project is split into three main layers:
+The project is split into four main layers:
 - app/ → Qt GUI (MainWindow)
 - core/ → DICOM loading logic (DicomLoader)
-- vtk/ → Visualization and interaction (callbacks + interactor)
+- vtk/ → Visualization and interaction (callbacks + interactor)*
+- utils/ → Utility helpers (BuildInfo, versioning, build configuration)
 
 This separation makes the code:
 - easier to maintain
