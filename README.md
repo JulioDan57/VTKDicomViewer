@@ -21,7 +21,35 @@ This project allows loading and visualization of DICOM image series with basic i
 
 It is structured in a modular architecture to separate UI, core logic, and VTK visualization layers.
 
+### 🖥️ Main Viewer
+![Main Viewer](docs/images/viewer_main.jpg)
+
+### 🧠 Window / Level Adjustment
+![Window Level](docs/images/window_level.jpg)
+
+### 🧭 Slice Navigation
+![Slice Navigation](docs/images/slice_navigation.jpg)
+
+### 🔍 Zoom & Pan Interaction
+![Zoom Pan](docs/images/zoom_pan.jpg)
+
 ---
+
+## 📂 DICOM Series Structure
+
+This project loads DICOM series organized as sequential files.
+
+![DICOM Structure](docs/images/dicom_series_structure.jpg)
+
+Example filenames:
+
+IM-0001-1000310.dcm  
+IM-0001-1000311.dcm  
+IM-0001-1000312.dcm  
+IM-0001-1000313.dcm  
+
+---
+
 
 ## 🏗️ Architecture
 
@@ -54,10 +82,16 @@ subgraph VTK [Visualization Layer]
     J[Window Level Control]
 end
 
+%% --- UTILS ---
+subgraph UTILS [Utilities]
+    K[BuildInfo - Version & Build]
+end
+
 %% --- RELATIONS ---
 A --> B
 B --> C
 B --> D
+B --> K
 
 D --> E
 D --> F
@@ -95,6 +129,10 @@ VTKDicomViewer/
 │
 ├── ui/                     # Qt Designer UI
 │   └── mainwindow.ui
+│
+├── utils/ # Utility helpers (build info, versioning)
+│ ├── BuildInfo.cpp
+│ └── BuildInfo.h
 │
 ├── main.cpp               # Application entry point
 └── CMakeLists.txt         # Build configuration
@@ -138,34 +176,59 @@ cmake --build . --config Release
 
 ---
 ## 🖱️ Controls
-Action	Description
-Mouse move	Display pixel value
-Slider	Navigate slices
-Mouse interaction	Adjust window/level
+| Action                | Description                 | 
+| --------------------- | --------------------------- |
+| Mouse move            | Display pixel value         |
+| Mouse wheel           | Navigate slices             |
+| Slider                | Navigate slices             |
+| Left button + move    | Adjust window/level         |
+| Middle button + move  | Pan (horizontal & vertical) |
+| Right button + move   | Zoom                        |
 
 ---
 
 ## 🧠 Design Philosophy
 
-The project is split into three main layers:
+The project is split into four main layers:
 - app/ → Qt GUI (MainWindow)
 - core/ → DICOM loading logic (DicomLoader)
-- vtk/ → Visualization and interaction (callbacks + interactor)
+- vtk/ → Visualization and interaction (callbacks + interactor)*
+- utils/ → Utility helpers (BuildInfo, versioning, build configuration)
 
 This separation makes the code:
 - easier to maintain
 - easier to extend
 - closer to real-world medical imaging software architecture
 
-## 🚧 Future improvements
-- 🧭 Multi-planar reconstruction (MPR)
-- 🧊 3D volume rendering
-- ✏️ ROI drawing tools
+---
+
+## 🚧 Future Improvements
+
+### 🔹 Short-term
 - 📊 DICOM metadata viewer
 - 🧠 Advanced window presets (CT/MR)
+
+### 🔹 Mid-term
+- 🧭 Multi-planar reconstruction (MPR)
+- 🧊 3D volume rendering
+
+### 🔹 Long-term
+- ✏️ ROI drawing tools
+- 🔬 Integration with ITK for advanced image processing
+
+---
 
 ## 👨‍💻 Author
 Julio Daniel Gil Cano 
 
 🔗 [LinkedIn](https://www.linkedin.com/in/julio-daniel-gil-cano-8bb07752/)
 
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+You are free to use, modify, and redistribute this project, including for commercial purposes.
+
+See the LICENSE file for more details.

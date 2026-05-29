@@ -36,6 +36,8 @@ void SliceInteractorStyle::OnLeftButtonDown()
 
     lastX = 0;
     lastY = 0;
+
+    vtkInteractorStyleImage::OnLeftButtonDown();
 }
 
 void SliceInteractorStyle::OnLeftButtonUp()
